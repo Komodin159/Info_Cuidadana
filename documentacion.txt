@@ -1,372 +1,263 @@
-PROYECTO INTEGRADOR MOVILES II
-Asistente Conversacional de Atencion Ciudadana - Bogota D.C.
-Documento de Analisis, Diseno y Arquitectura de Software (Fase 1)
+INFORMACIÓN CIUDADANA BOGOTÁ
+Proyecto Integrador - Móviles II
+Documento técnico de entrega
 
 ==========================================================
-1. DEFINICION DEL PROBLEMA
+1. DESCRIPCIÓN
 ==========================================================
 
-1.1 Contexto
-En Bogota, los ciudadanos necesitan informacion sobre tramites y servicios
-como el impuesto predial, certificados de residencia, reportes de danos en
-la via publica, horarios de los SuperCADE y canales de atencion. Esta
-informacion existe, pero esta dispersa en paginas web, carteleras y
-oficinas. Muchas personas pierden tiempo, hacen filas innecesarias o
-acuden a la entidad equivocada.
+Aplicación Android para consultar información ciudadana de Bogotá.
+Permite registrarse, iniciar sesión, consultar preguntas frecuentes por
+categoría, conversar con un asistente basado en reglas, guardar historial
+de conversaciones y administrar el contenido (rol administrador).
 
-1.2 Problema
-No existe una forma rapida, sencilla y disponible en cualquier momento para
-consultar informacion ciudadana desde el celular, y que funcione sin
-conexion a internet.
+La aplicación funciona sin conexión a internet. Los datos se guardan
+localmente en el dispositivo con Room (SQLite).
 
-1.3 Solucion propuesta
-Una aplicacion Android que funciona como un chat. El asistente saluda al
-usuario, le pregunta que necesita, le hace preguntas de seguimiento y
-entrega una recomendacion final. Las respuestas provienen de una base de
-conocimiento guardada en el propio dispositivo. No usa inteligencia
-artificial generativa, por lo que las respuestas son controladas y
-predecibles.
+==========================================================
+2. ALCANCE IMPLEMENTADO
+==========================================================
 
-1.4 Usuarios objetivo
-- Ciudadano: cualquier persona que necesita informacion de tramites o
-  servicios de la ciudad. No requiere conocimientos tecnicos.
-- Administrador: persona encargada de mantener actualizadas las preguntas
-  y respuestas desde la propia aplicacion.
-
-1.5 Necesidades
-- Obtener respuestas claras y rapidas.
-- Encontrar informacion por temas (categorias).
-- Ser guiado cuando no sabe que preguntar.
-- Consultar conversaciones anteriores.
-- Corregir y actualizar la informacion.
-- Usar la aplicacion sin internet.
-
-1.6 Alcance
 Incluye:
-- Conversacion guiada con respuestas automaticas.
-- Consulta por categorias.
-- Registro e historial de conversaciones.
-- Administracion (crear, ver, editar, eliminar) de preguntas y respuestas.
-- Configuracion basica.
-- Funcionamiento totalmente local.
+- Pantalla splash.
+- Registro e inicio de sesión con contraseña.
+- Sesión persistente y cierre de sesión.
+- Inicio con categorías y preguntas frecuentes de Bogotá.
+- Chat con asistente conversacional por reglas.
+- Historial de conversaciones por usuario (ver, eliminar una, borrar todo).
+- Administración de preguntas y respuestas (solo administrador).
+- Configuración: tamaño de texto y borrado de historial.
+- Datos iniciales precargados (categorías, preguntas, respuestas y admin).
 
 No incluye:
-- Inteligencia artificial generativa.
-- Conexion con sistemas reales de la Alcaldia Mayor de Bogota.
-- Realizacion de tramites o pagos.
-- Cuentas de usuario con contrasena.
-- Version para iPhone.
-
-Nota: la informacion cargada inicialmente es de referencia y debe
-verificarse con las fuentes oficiales de la ciudad antes de usarse como
-informacion definitiva.
+- Conexión con sistemas reales de la Alcaldía.
+- Recuperación de contraseña.
+- Notificaciones push.
+- Mapas ni geolocalización.
+- Inteligencia artificial externa.
 
 ==========================================================
-2. HISTORIAS DE USUARIO
+3. REQUISITOS FUNCIONALES
 ==========================================================
 
-HU-01 Consultar informacion por categoria
-Como ciudadano, quiero elegir un tema (por ejemplo "Impuestos" o
-"Certificados") para ver las preguntas frecuentes de ese tema y obtener mi
-respuesta sin escribir mucho.
-Criterios de aceptacion:
-- Se muestran las categorias disponibles.
-- Al elegir una categoria, se listan sus preguntas.
-- Al elegir una pregunta, el asistente responde en la conversacion.
-
-HU-02 Conversar con el asistente
-Como ciudadano, quiero escribir mi duda y que el asistente me haga
-preguntas de seguimiento para recibir una recomendacion adaptada a mi caso.
-Criterios de aceptacion:
-- El asistente saluda al iniciar.
-- Identifica el tema a partir de lo que escribo.
-- Si no entiende, ofrece opciones en lugar de fallar.
-- Termina con una recomendacion y pregunta si necesito algo mas.
-
-HU-03 Ver el historial
-Como ciudadano, quiero ver mis conversaciones anteriores para no repetir
-consultas.
-Criterios de aceptacion:
-- Las conversaciones quedan guardadas con fecha y hora.
-- Puedo abrir una conversacion pasada.
-- Puedo borrar una conversacion o todo el historial.
-
-HU-04 Administrar preguntas y respuestas
-Como administrador, quiero crear, editar y eliminar preguntas y respuestas
-para mantener la informacion al dia.
-Criterios de aceptacion:
-- Puedo agregar una pregunta con su categoria y su respuesta.
-- Puedo editar o eliminar cualquier registro.
-- La aplicacion no permite guardar campos vacios ni duplicados.
-- Los cambios se reflejan de inmediato en el chat.
-
-HU-05 Configurar la aplicacion (adicional)
-Como usuario, quiero ajustar opciones basicas, como el tamano del texto o
-borrar mis datos, para adaptar la aplicacion a mis necesidades.
-
-==========================================================
-3. REQUISITOS
-==========================================================
-
-3.1 Requisitos funcionales
-RF-01  La app muestra una pantalla de presentacion (Splash) al abrirse.
-RF-02  La pantalla de Inicio permite iniciar una conversacion, ver
-       categorias, abrir el historial, administrar preguntas o ir a
-       configuracion.
-RF-03  El asistente saluda, identifica la necesidad, hace preguntas de
-       seguimiento y entrega una recomendacion final.
-RF-04  El usuario puede escribir mensajes libres o elegir opciones
-       sugeridas.
-RF-05  El asistente responde automaticamente buscando en la base de
-       conocimiento.
-RF-06  Si no encuentra respuesta, informa al usuario y le propone
-       categorias.
-RF-07  El usuario puede consultar informacion filtrando por categoria.
-RF-08  Cada conversacion y sus mensajes se guardan automaticamente.
-RF-09  El usuario puede ver, abrir y eliminar conversaciones del historial.
+RF-01  Splash al abrir la app.
+RF-02  Inicio con acceso a Conversar, Historial, Configuración y
+       Administración (Administración solo para rol administrador).
+RF-03  El asistente saluda, identifica la necesidad, hace seguimiento
+       cuando aplica y entrega recomendación/respuesta.
+RF-04  El usuario puede escribir mensajes libres o tocar opciones
+       sugeridas (chips).
+RF-05  El asistente responde buscando coincidencias en la base local
+       (palabras clave y texto de la pregunta).
+RF-06  Si no encuentra respuesta, informa y sugiere categorías.
+RF-07  Consulta por categoría desde Inicio; al tocar una pregunta se abre
+       el chat con la respuesta.
+RF-08  Las conversaciones y mensajes se guardan automáticamente.
+RF-09  El usuario puede ver, abrir y eliminar conversaciones; también
+       puede borrar todo el historial.
 RF-10  El administrador puede crear, ver, editar y eliminar preguntas.
-RF-11  El administrador puede crear, ver, editar y eliminar respuestas.
-RF-12  El sistema valida los datos: campos obligatorios, longitud minima y
-       no duplicados.
-RF-13  El usuario puede moverse entre todas las pantallas y el boton
-       "atras" funciona correctamente.
-RF-14  La app incluye datos iniciales para funcionar desde la primera vez.
-RF-15  Configuracion permite borrar el historial y ajustar el tamano del
-       texto.
-
-3.2 Requisitos no funcionales
-RNF-01  Plataforma: Android, desarrollada en Kotlin con Jetpack Compose.
-RNF-02  Persistencia: datos almacenados localmente con Room.
-RNF-03  Sin internet: todas las funciones operan sin conexion.
-RNF-04  Usabilidad: un ciudadano sin experiencia tecnica puede usar la app
-        sin instrucciones adicionales.
-RNF-05  Rendimiento: cada respuesta aparece en menos de 2 segundos.
-RNF-06  Diseno: programacion orientada a objetos y separacion por capas.
-RNF-07  Mantenibilidad: codigo ordenado, con nombres claros.
-RNF-08  Estabilidad: la app no se cierra por datos incorrectos.
-RNF-09  Privacidad: las conversaciones no salen del dispositivo.
-RNF-10  Compatibilidad: Android 7.0 en adelante (minSdk 24).
-RNF-11  Apariencia: diseno moderno, legible y con colores consistentes.
-RNF-12  Idioma: toda la aplicacion esta en espanol, con textos sencillos.
+RF-11  El administrador puede crear, ver, editar y eliminar respuestas
+       de una pregunta (una pregunta puede tener varias respuestas).
+RF-12  Validación de campos obligatorios, longitudes mínimas/máximas y
+       duplicados.
+RF-13  Navegación entre pantallas con botón volver.
+RF-14  Datos iniciales para funcionar desde la primera ejecución.
+RF-15  Configuración permite ajustar tamaño de texto y borrar historial.
 
 ==========================================================
-4. ARQUITECTURA DE SOFTWARE
+4. REQUISITOS NO FUNCIONALES
 ==========================================================
 
-4.1 Estilo arquitectonico
-Se usa una arquitectura en capas con patron MVVM (Modelo - Vista -
-ModeloDeVista):
+RNF-01  Android, Kotlin, Jetpack Compose.
+RNF-02  Persistencia local con Room.
+RNF-03  Funciona sin conexión.
+RNF-04  Interfaz en español, sencilla.
+RNF-05  Respuesta local inmediata (sin red).
+RNF-06  Separación por capas: ui -> domain -> data.
+RNF-07  Código organizado por paquetes y nombres claros.
+RNF-08  Validaciones y manejo de errores para evitar cierres.
+RNF-09  Datos locales en el dispositivo.
+RNF-10  minSdk 24 (Android 7.0), targetSdk/compileSdk 37.
+RNF-11  Material 3.
+RNF-12  Textos en español.
 
-- Capa de Presentacion (ui): pantallas en Jetpack Compose. Solo muestran
-  datos y capturan acciones del usuario.
-- Capa de Dominio (domain): logica del asistente conversacional y reglas
-  de validacion. No depende de Android ni de la interfaz.
-- Capa de Datos (data): entidades, DAO, base de datos Room y repositorios.
-  Es la unica capa que accede a la base de datos.
+==========================================================
+5. ARQUITECTURA
+==========================================================
 
-Flujo de dependencias: ui -> domain -> data. Ninguna capa inferior conoce
-a la superior.
+Capas:
+- ui: pantallas Compose y ViewModels (estado con StateFlow).
+- domain: lógica del asistente, validaciones, seguridad (hash) y modelos.
+- data: entidades Room, DAOs, base de datos, repositorios, sesión y
+  preferencias.
 
-4.2 Diagrama de componentes (texto)
+Flujo: ui -> domain -> data.
 
-  +-------------------------------------------------+
-  |                Capa de Presentacion             |
-  |  Splash | Inicio | Conversacion | Historial     |
-  |  Administracion | Configuracion                 |
-  |        |                                         |
-  |   ViewModels (uno por pantalla)                 |
-  +--------|----------------------------------------+
-           |
-  +--------v----------------------------------------+
-  |                 Capa de Dominio                 |
-  |  MotorConversacional                            |
-  |  ClasificadorIntencion                          |
-  |  Validadores (Pregunta, Respuesta, Categoria)   |
-  +--------|----------------------------------------+
-           |
-  +--------v----------------------------------------+
-  |                  Capa de Datos                  |
-  |  Repositorios (ConocimientoRepository,          |
-  |                ConversacionRepository)          |
-  |        |                                        |
-  |  DAOs  ->  Base de datos Room (SQLite)          |
-  +-------------------------------------------------+
-
-4.3 Estructura de paquetes
-com.example.info_ciudadana
+Paquetes principales:
   data/
-    entidad/        Categoria, Pregunta, Respuesta, Conversacion, Mensaje
-    dao/            CategoriaDao, PreguntaDao, RespuestaDao,
+    basedatos/      AppBaseDatos
+    dao/            CategoriaDao, PreguntaDao, RespuestaDao, UsuarioDao,
                     ConversacionDao, MensajeDao
-    basedatos/      AppBaseDatos (Room)
-    repositorio/    ConocimientoRepository, ConversacionRepository
-    semilla/        DatosIniciales
+    entidad/        Categoria, Pregunta, Respuesta, Usuario, Conversacion,
+                    Mensaje
+    preferencias/   PreferenciasApp
+    repositorio/    UsuarioRepositorio, ContenidoRepositorio,
+                    ConversacionRepositorio
+    semilla/        DatosBogota, DatosIniciales
+    sesion/         SesionUsuario
   domain/
-    conversacion/   MotorConversacional, Etapa, ClasificadorIntencion
-    validacion/     ValidadorPregunta, ValidadorRespuesta, ResultadoValidacion
+    chat/           AsistenteConversacional, MotorConversacion,
+                    EstadoAsistente, SeguimientoPorCategoria
+    modelo/         AutoresMensaje, PreguntaConRespuesta
+    seguridad/      HashContrasena
+    validacion/     ValidadorUsuario, ValidadorContenido
   ui/
-    splash/         PantallaSplash
-    inicio/         PantallaInicio, InicioViewModel
-    conversacion/   PantallaConversacion, ConversacionViewModel
-    historial/      PantallaHistorial, HistorialViewModel
-    admin/          PantallaAdministracion, FormularioPregunta,
-                    AdministracionViewModel
-    configuracion/  PantallaConfiguracion, ConfiguracionViewModel
-    tema/           Tema, Colores, Tipografia
-    componentes/    BurbujaMensaje, CampoEntrada, OpcionRapida
-  navegacion/
-    Rutas, GrafoNavegacion
-
-4.4 Modelo de datos (Room)
-
-  Categoria
-    id (PK), nombre (unico), descripcion
-
-  Pregunta
-    id (PK), categoriaId (FK -> Categoria.id), texto (unico),
-    palabrasClave
-
-  Respuesta
-    id (PK), preguntaId (FK -> Pregunta.id), texto
-
-  Conversacion
-    id (PK), titulo, fechaCreacion, fechaUltimoMensaje
-
-  Mensaje
-    id (PK), conversacionId (FK -> Conversacion.id), autor
-    (USUARIO | ASISTENTE), texto, fecha
-
-Relaciones:
-- Una Categoria tiene muchas Preguntas (1 a N).
-- Una Pregunta tiene una Respuesta (1 a 1, o 1 a N si se desean variantes).
-- Una Conversacion tiene muchos Mensajes (1 a N). Al eliminar una
-  conversacion se eliminan sus mensajes (CASCADE).
-- Al eliminar una Categoria se eliminan sus Preguntas (CASCADE).
-
-4.5 Motor conversacional
-El motor funciona como una maquina de estados con cuatro etapas:
-
-  SALUDO -> IDENTIFICAR_NECESIDAD -> SEGUIMIENTO -> RECOMENDACION
-
-- SALUDO: el asistente se presenta y muestra categorias como opciones.
-- IDENTIFICAR_NECESIDAD: el sistema busca coincidencias entre el texto del
-  usuario y las palabras clave de cada pregunta. Si hay una coincidencia
-  clara, pasa a seguimiento. Si no, ofrece opciones o pide reformular.
-- SEGUIMIENTO: el asistente hace hasta dos preguntas para afinar la
-  necesidad (por ejemplo: "Es para una persona natural o empresa?").
-- RECOMENDACION: entrega la respuesta de la base de conocimiento, indica
-  la entidad de referencia y pregunta si se necesita algo mas.
-
-Cada respuesta se guarda como Mensaje dentro de la Conversacion activa.
-
-4.6 Flujo de datos de ejemplo
-Usuario escribe "quiero pagar el predial":
-1. ConversacionViewModel recibe el texto.
-2. MotorConversacional lo pasa a ClasificadorIntencion.
-3. ClasificadorIntencion consulta ConocimientoRepository (palabras clave).
-4. Se obtiene la Pregunta "Como pago el impuesto predial?" con su Respuesta.
-5. ConversacionRepository guarda el mensaje del usuario y la respuesta.
-6. La pantalla se actualiza con el nuevo mensaje.
-
-4.7 Navegacion
-Rutas: splash, inicio, conversacion, categorias, historial,
-detalleHistorial/{id}, administracion, formularioPregunta/{id},
-configuracion.
-
-4.8 Decisiones de diseno
-- Sin IA generativa: respuestas controladas y auditables.
-- Room como unica fuente de datos: funciona sin internet.
-- Un ViewModel por pantalla: separa la logica de la interfaz.
-- Validacion en el dominio: las reglas no dependen de la pantalla.
-- Datos iniciales precargados: la app es util desde el primer uso.
+    splash/ login/ registro/ inicio/ conversacion/ historial/
+    admin/ configuracion/ tema/ comun/
+  navegacion/       Rutas, GrafoNavegacion
 
 ==========================================================
-5. PANTALLAS (BOCETOS EN TEXTO)
+6. MODELO DE DATOS (Room)
 ==========================================================
 
-Mapa de navegacion:
-  Splash -> Inicio -> Conversacion
-                   -> Categorias -> Conversacion
-                   -> Historial -> Detalle de conversacion
-                   -> Administracion -> Formulario
-                   -> Configuracion
+Usuario
+- id (PK), nombre, correo (único), contrasenaHash, sal, rol,
+  fechaRegistro
 
-Splash
-  +---------------------------+
-  |        [ Logotipo ]       |
-  |   Informacion Ciudadana   |
-  |   Bogota - Tu asistente   |
-  +---------------------------+
+Categoria
+- id (PK), nombre (único), descripcion
 
-Inicio
-  +---------------------------+
-  | Informacion Ciudadana     |
-  |---------------------------|
-  | Hola, en que te ayudo?    |
-  | [ Iniciar conversacion ]  |
-  | Temas frecuentes:         |
-  | [Tramites] [Impuestos]    |
-  | [Salud]    [Reportes]     |
-  | Historial | Admin | Ajustes|
-  +---------------------------+
+Pregunta
+- id (PK), categoriaId (FK -> Categoria), texto (único), palabrasClave
+
+Respuesta
+- id (PK), preguntaId (FK -> Pregunta), texto
 
 Conversacion
-  +---------------------------+
-  | <  Asistente              |
-  |---------------------------|
-  | Asistente: Hola, que      |
-  | necesitas consultar?      |
-  |     [Tramites] [Impuestos]|
-  |            Yo: Un         |
-  |            certificado    |
-  | Asistente: Para que lo    |
-  | necesitas?                |
-  |---------------------------|
-  | [ Escribe aqui...  ] [>]  |
-  +---------------------------+
+- id (PK), usuarioId (FK -> Usuario), titulo, fechaCreacion,
+  fechaUltimoMensaje
 
-Historial
-  +---------------------------+
-  | <  Historial     [Borrar] |
-  | Certificado de residencia |
-  | 05/12/2026 - 10:30        |
-  | Pago de impuestos         |
-  | 04/12/2026 - 16:05        |
-  +---------------------------+
+Mensaje
+- id (PK), conversacionId (FK -> Conversacion), autor, texto, fecha
 
-Administracion
-  +---------------------------+
-  | <  Administracion         |
-  | Categoria: [Todas v]      |
-  | Como pago el predial?     |
-  |               [Editar][X] |
-  | Horario de un SuperCADE?  |
-  |               [Editar][X] |
-  |                       [+] |
-  +---------------------------+
-
-Formulario de pregunta
-  +---------------------------+
-  | <  Nueva pregunta         |
-  | Categoria: [Impuestos v]  |
-  | Pregunta:  [___________]  |
-  | Respuesta: [___________]  |
-  |        [Cancelar][Guardar]|
-  +---------------------------+
-
-Configuracion
-  +---------------------------+
-  | <  Configuracion          |
-  | Tamano de texto: [- A +]  |
-  | [ Borrar historial ]      |
-  | Acerca de la aplicacion   |
-  +---------------------------+
+Roles: CIUDADANO, ADMINISTRADOR.
+Autores de mensaje: USUARIO, BOT.
 
 ==========================================================
-6. ENTREGABLES DE LA FASE 1
+7. LÓGICA DEL ASISTENTE
 ==========================================================
-- Definicion del problema: seccion 1.
-- Historias de usuario (minimo 3): seccion 2 (se entregan 5).
-- Requisitos funcionales y no funcionales: seccion 3.
-- Diseno de interfaces (bocetos y wireframes): seccion 5.
-- Arquitectura de software: seccion 4.
+
+El asistente se implementa con reglas (sin IA externa):
+
+- AsistenteConversacional: decide la etapa y el texto de respuesta.
+- MotorConversacion: normaliza texto (minúsculas, sin tildes, sin signos),
+  ignora palabras vacías y puntúa frases completas de palabras clave
+  (+3) y palabras del texto de la pregunta (+1). Umbral mínimo: 3.
+- Empate cercano (diferencia menor a 2): muestra hasta 3 opciones.
+- SeguimientoPorCategoria: pregunta de seguimiento según la categoría.
+
+Etapas:
+  SALUDO -> IDENTIFICAR_NECESIDAD -> SEGUIMIENTO -> RECOMENDACION
+
+Comportamiento:
+- Saludo/hola: bienvenida y chips de categorías.
+- Texto o categoría: muestra preguntas de la categoría o pide seguimiento.
+- Pregunta identificada: entrega respuesta y pregunta "¿Necesitas algo más?".
+- "No/gracias": cierre.
+- Sin coincidencia: mensaje de no encontrado y categorías.
+
+Limitación conocida: las negaciones no se interpretan ("no quiero pagar
+el predial" puede coincidir con la pregunta del predial).
+
+Las conversaciones se crean al enviar el primer mensaje (no se crean
+conversaciones vacías).
+
+==========================================================
+8. SEGURIDAD Y VALIDACIONES
+==========================================================
+
+- Contraseñas con PBKDF2WithHmacSHA256, sal aleatoria, 210000 iteraciones
+  (los hashes antiguos de 10000 se siguen validando).
+- Sesión local con SharedPreferences (solo id de usuario).
+- Consultas Room parametrizadas.
+- Validación de registro: nombre, correo y contraseña.
+- Validación de contenido: pregunta, respuesta, palabras clave, categoría.
+- Límite de mensaje en chat: 500 caracteres.
+- Manejo de errores en operaciones de guardado/borrado.
+- El turno completo del chat se guarda en una transacción Room.
+- Copia de seguridad de Android deshabilitada (allowBackup=false).
+
+Nota: la cuenta admin se crea al instalar, con las credenciales definidas
+en local.properties (archivo no versionado):
+  ADMIN_CORREO=admin@bogota.gov.co
+  ADMIN_CONTRASENA=Admin2026*
+Si no se definen, la app no crea administrador y las credenciales no
+quedan dentro del APK.
+
+==========================================================
+9. PANTALLAS
+==========================================================
+
+- Splash: decide si hay sesión.
+- Login: ingreso.
+- Registro: creación de cuenta.
+- Inicio: categorías, acceso a chat/historial/configuración/admin.
+- Conversación: chat con burbujas y chips.
+- Historial: lista de conversaciones del usuario.
+- Detalle de conversación: lectura y eliminación.
+- Administración: lista/alta/edición/eliminación de preguntas.
+- Formulario de pregunta: crea o edita pregunta y primera respuesta.
+- Respuestas: alta, edición y eliminación de las respuestas de una pregunta.
+- Configuración: tamaño de texto, borrar historial, acerca de.
+
+==========================================================
+10. DATOS INICIALES
+==========================================================
+
+Se cargan en la primera creación de la base:
+- 5 categorías.
+- 15 preguntas frecuentes (3 por categoría).
+- 15 respuestas.
+- 1 usuario administrador (solo si se configuraron las credenciales).
+
+Categorías:
+- Trámites y documentos
+- Transporte
+- Salud
+- Impuestos y pagos
+- Servicios públicos
+
+==========================================================
+11. COMPILACIÓN Y APK
+==========================================================
+
+Requisitos:
+- Android Studio (JDK 11 configurado por el proyecto).
+- SDK Android instalado.
+
+Compilar:
+- Abrir el proyecto en Android Studio y ejecutar Run.
+
+Generar APK debug:
+- Android Studio: Build > Build Bundle(s) / APK(s) > Build APK(s)
+- Salida: app/build/outputs/apk/debug/app-debug.apk
+
+Generar desde terminal (opcional):
+- ./gradlew assembleDebug
+
+Nota: no se incluyen binarios/APK en el código fuente.
+
+==========================================================
+12. PRUEBAS MANUALES SUGERIDAS
+==========================================================
+
+1. Registro, login, cierre y persistencia de sesión.
+2. Inicio: abrir categoría y tocar pregunta -> responde en chat.
+3. Chat: saludo, consulta por texto, seguimiento, recomendación, cierre.
+4. Chat: tocar chips de categoría/pregunta.
+5. Salir del chat sin escribir: no debe crear conversación vacía.
+6. Historial: abrir, eliminar una, borrar todo.
+7. Admin: crear/editar/eliminar pregunta y gestionar sus respuestas (solo admin).
+8. Configuración: cambiar tamaño de texto, cerrar app y reabrir.
+9. Mensaje > 500 caracteres: muestra error.
+10. Usuario ciudadano: no ve botón Administración.

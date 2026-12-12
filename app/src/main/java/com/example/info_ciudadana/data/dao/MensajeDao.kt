@@ -12,6 +12,6 @@ interface MensajeDao {
     @Insert(onConflict = OnConflictStrategy.ABORT)
     suspend fun insertar(mensaje: Mensaje): Long
 
-    @Query("SELECT * FROM mensajes WHERE conversacionId = :conversacionId ORDER BY fecha")
+    @Query("SELECT * FROM mensajes WHERE conversacionId = :conversacionId ORDER BY fecha, id")
     fun observarPorConversacion(conversacionId: Long): Flow<List<Mensaje>>
 }

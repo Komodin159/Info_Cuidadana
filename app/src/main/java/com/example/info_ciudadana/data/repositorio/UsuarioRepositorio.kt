@@ -31,6 +31,8 @@ class UsuarioRepositorio(private val usuarioDao: UsuarioDao) {
         return Result.success(usuario.copy(id = id))
     }
 
+    suspend fun buscarPorId(id: Long): Usuario? = usuarioDao.buscarPorId(id)
+
     suspend fun iniciarSesion(correo: String, contrasena: String): Usuario? {
         val usuario = usuarioDao.buscarPorCorreo(correo.trim().lowercase()) ?: return null
         return if (HashContrasena.verificar(contrasena, usuario.sal, usuario.contrasenaHash)) usuario else null

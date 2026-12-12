@@ -22,4 +22,7 @@ interface CategoriaDao {
 
     @Query("SELECT * FROM categorias ORDER BY nombre")
     fun observarTodas(): Flow<List<Categoria>>
+
+    @Query("SELECT * FROM categorias ORDER BY nombre")
+    suspend fun obtenerTodas(): List<Categoria>
 }

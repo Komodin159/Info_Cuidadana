@@ -22,4 +22,10 @@ interface RespuestaDao {
 
     @Query("SELECT * FROM respuestas WHERE preguntaId = :preguntaId")
     fun observarPorPregunta(preguntaId: Long): Flow<List<Respuesta>>
+
+    @Query("SELECT * FROM respuestas WHERE preguntaId = :preguntaId ORDER BY id")
+    suspend fun obtenerPorPregunta(preguntaId: Long): List<Respuesta>
+
+    @Query("SELECT * FROM respuestas")
+    suspend fun obtenerTodas(): List<Respuesta>
 }

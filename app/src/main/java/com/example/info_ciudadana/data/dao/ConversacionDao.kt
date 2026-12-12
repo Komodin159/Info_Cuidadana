@@ -23,6 +23,9 @@ interface ConversacionDao {
     @Query("SELECT * FROM conversaciones WHERE usuarioId = :usuarioId ORDER BY fechaUltimoMensaje DESC")
     fun observarPorUsuario(usuarioId: Long): Flow<List<Conversacion>>
 
+    @Query("SELECT * FROM conversaciones WHERE id = :id")
+    suspend fun buscarPorId(id: Long): Conversacion?
+
     @Query("DELETE FROM conversaciones WHERE usuarioId = :usuarioId")
     suspend fun eliminarPorUsuario(usuarioId: Long)
 }

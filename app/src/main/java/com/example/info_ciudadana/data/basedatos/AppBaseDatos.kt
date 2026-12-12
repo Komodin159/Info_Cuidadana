@@ -51,7 +51,13 @@ abstract class AppBaseDatos : RoomDatabase() {
             )
                 .addCallback(object : RoomDatabase.Callback() {
                     override fun onCreate(db: SupportSQLiteDatabase) {
-                        DatosIniciales.insertarAdministrador(db)
+                        DatosIniciales.asegurarAdministrador(db)
+                        DatosIniciales.insertarContenido(db)
+                    }
+
+                    override fun onOpen(db: SupportSQLiteDatabase) {
+                        DatosIniciales.asegurarContenido(db)
+                        DatosIniciales.asegurarClavesSaludMental(db)
                     }
                 })
                 .build()

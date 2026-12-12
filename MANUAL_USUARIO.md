@@ -144,7 +144,8 @@ En **Configuración** puedes:
 El tamaño del texto se guarda y se mantiene al volver a abrir la app.
 
 ## 9. Cerrar sesión
-En Inicio pulsa **Salir**. La app vuelve a la pantalla de inicio de sesión.
+En Inicio pulsa **Salir** y confirma en el aviso. La app vuelve a la
+pantalla de inicio de sesión.
 
 ## 10. Problemas comunes
 

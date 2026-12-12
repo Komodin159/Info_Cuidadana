@@ -307,7 +307,8 @@ Criterios de aceptación:
 - Con credenciales correctas se entra a Inicio; con incorrectas se
   muestra un mensaje y no se entra.
 - La sesión se conserva al cerrar y abrir la app.
-- Salir vuelve a Login y elimina la sesión guardada.
+- Salir pide confirmación y, si se acepta, vuelve a Login y elimina la
+  sesión guardada.
 
 HU-02  Consultar información por categoría
 Como: ciudadano.

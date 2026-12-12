@@ -1,0 +1,8 @@
+## Copia este archivo como local.properties y ajusta sdk.dir.
+## local.properties no se versiona; este ejemplo sí.
+sdk.dir=/ruta/a/Android/Sdk
+
+## Credenciales del administrador inicial.
+## Si se dejan vacías, la app no crea la cuenta de administrador.
+ADMIN_CORREO=admin@gmail.com
+ADMIN_CONTRASENA=12345678

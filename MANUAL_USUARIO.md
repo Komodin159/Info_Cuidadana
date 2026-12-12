@@ -38,6 +38,8 @@ en el archivo `local.properties` del proyecto:
 - `ADMIN_CONTRASENA=12345678`
 
 Si ese archivo no define las credenciales, no se crea administrador.
+Para compilar desde cero, copia `local.properties.example` como
+`local.properties` y ajusta la ruta del SDK.
 La cuenta es de prueba y debe cambiarse antes de una entrega real.
 
 ## 4. Pantalla de inicio

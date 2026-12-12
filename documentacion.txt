@@ -492,147 +492,147 @@ CP-01  Splash con sesión iniciada
 RF: RF-01. Precondición: sesión guardada.
 Pasos: 1) Abrir la app. 2) Esperar el splash.
 Esperado: splash durante ~1,2 s y luego Inicio.
-Resultado: pendiente.
+Resultado: OK.
 
 CP-02  Splash sin sesión
 RF: RF-01. Precondición: sin sesión guardada.
 Pasos: 1) Abrir la app. 2) Esperar el splash.
 Esperado: splash y luego Login.
-Resultado: pendiente.
+Resultado: OK.
 
 CP-03  Registro válido
 RF: RF-16. Precondición: correo no registrado.
 Pasos: 1) Crear cuenta con nombre, correo válido y contraseña de 8+.
 2) Confirmar.
 Esperado: entra a Inicio y la sesión queda guardada.
-Resultado: pendiente.
+Resultado: OK.
 
 CP-04  Registro inválido
 RF: RF-12, RF-16. Precondición: ninguna.
 Pasos: 1) Intentar registro con correo sin @ y contraseña de 4.
 2) Intentar con nombre de 2 caracteres.
 Esperado: mensajes de validación y no se crea la cuenta.
-Resultado: pendiente.
+Resultado: OK.
 
 CP-05  Login válido
 RF: RF-17. Precondición: cuenta registrada.
 Pasos: 1) Escribir correo y contraseña correctos. 2) Ingresar.
 Esperado: entra a Inicio.
-Resultado: pendiente.
+Resultado: OK.
 
 CP-06  Login inválido
 RF: RF-17. Precondición: cuenta registrada.
 Pasos: 1) Escribir contraseña incorrecta. 2) Ingresar.
 Esperado: mensaje de error y permanece en Login.
-Resultado: pendiente.
+Resultado: OK.
 
 CP-07  Sesión persistente
 RF: RF-17. Precondición: sesión iniciada.
 Pasos: 1) Cerrar la app por completo. 2) Abrirla de nuevo.
 Esperado: entra directo a Inicio sin pedir credenciales.
-Resultado: pendiente.
+Resultado: OK.
 
 CP-08  Categorías y preguntas
 RF: RF-07, RF-14. Precondición: datos iniciales cargados.
 Pasos: 1) Tocar una categoría. 2) Tocar otra.
 Esperado: se listan las preguntas de cada categoría.
-Resultado: pendiente.
+Resultado: OK.
 
 CP-09  Respuesta directa desde Inicio
 RF: RF-07. Precondición: categoría abierta.
 Pasos: 1) Tocar una pregunta.
 Esperado: se abre el chat con la bienvenida y la respuesta, una sola vez.
-Resultado: pendiente.
+Resultado: OK.
 
 CP-10  Saludo en el chat
 RF: RF-03, RF-04. Precondición: chat abierto.
 Pasos: 1) Escribir "hola". 2) Enviar.
 Esperado: bienvenida y chips de categorías.
-Resultado: pendiente.
+Resultado: OK.
 
 CP-11  Consulta por palabra clave y seguimiento
 RF: RF-03, RF-05. Precondición: chat abierto.
 Pasos: 1) Escribir "predial". 2) Responder el seguimiento.
 Esperado: pide un dato de seguimiento y luego entrega la respuesta.
-Resultado: pendiente.
+Resultado: OK.
 
 CP-12  Ambigüedad
 RF: RF-05. Precondición: chat abierto.
 Pasos: 1) Escribir "fuga". 2) Enviar.
 Esperado: muestra hasta 3 opciones (agua y gas) para elegir.
-Resultado: pendiente.
+Resultado: OK.
 
 CP-13  Sin coincidencia
 RF: RF-06. Precondición: chat abierto.
 Pasos: 1) Escribir "xyz". 2) Enviar.
 Esperado: mensaje de no encontrado y chips de categorías.
-Resultado: pendiente.
+Resultado: OK.
 
 CP-14  Despedida
 RF: RF-03. Precondición: chat abierto.
 Pasos: 1) Escribir "gracias". 2) Enviar.
 Esperado: mensaje de cierre y chips de categorías.
-Resultado: pendiente.
+Resultado: OK.
 
 CP-15  Historial: abrir y eliminar una
 RF: RF-08, RF-09. Precondición: al menos una conversación.
 Pasos: 1) Abrir Historial. 2) Abrir una conversación. 3) Volver y
 eliminarla. 4) Confirmar.
 Esperado: el detalle muestra los mensajes y la conversación desaparece.
-Resultado: pendiente.
+Resultado: OK.
 
 CP-16  Borrar todo el historial
 RF: RF-09. Precondición: dos o más conversaciones.
 Pasos: 1) Abrir Historial. 2) Tocar "Borrar todo". 3) Confirmar.
 Esperado: la lista queda vacía y sigue vacía al volver a entrar.
-Resultado: pendiente.
+Resultado: OK.
 
 CP-17  Admin: crear pregunta con respuesta
 RF: RF-10, RF-11. Precondición: sesión de administrador.
 Pasos: 1) Nueva. 2) Elegir categoría, pregunta, 2 claves y respuesta.
 3) Guardar.
 Esperado: la pregunta aparece en la lista y responde en el chat.
-Resultado: pendiente.
+Resultado: OK.
 
 CP-18  Admin: gestionar respuestas
 RF: RF-11. Precondición: pregunta existente.
 Pasos: 1) Tocar "Respuestas". 2) Agregar una. 3) Editarla. 4) Eliminarla
 y confirmar.
 Esperado: los cambios se reflejan en la lista y en el chat.
-Resultado: pendiente.
+Resultado: OK.
 
 CP-19  Admin: pregunta duplicada
 RF: RF-12. Precondición: pregunta existente.
 Pasos: 1) Nueva. 2) Escribir la misma pregunta en minúsculas. 3) Guardar.
 Esperado: mensaje "Ya existe una pregunta con ese texto".
-Resultado: pendiente.
+Resultado: OK.
 
 CP-20  Admin: usuario ciudadano sin acceso
 RF: RF-02. Precondición: sesión de ciudadano.
 Pasos: 1) Revisar Inicio. 2) Verificar que no exista acceso a
 Administración.
 Esperado: no aparece el botón y la validación de rol impide administrar.
-Resultado: pendiente.
+Resultado: OK.
 
 CP-21  Configuración: tamaño persistente
 RF: RF-15. Precondición: sesión iniciada.
 Pasos: 1) Subir el texto al 140%. 2) Cerrar y abrir la app.
 3) Restablecer al 100%.
 Esperado: el tamaño se conserva y luego vuelve al 100%.
-Resultado: pendiente.
+Resultado: OK.
 
 CP-22  Mensaje mayor a 500 caracteres
 RF: RF-12. Precondición: chat abierto.
 Pasos: 1) Pegar un texto de 501 caracteres.
 Esperado: contador en rojo y botón Enviar deshabilitado.
-Resultado: pendiente.
+Resultado: OK.
 
 CP-23  Rotación en conversación
 RF: RF-08, RF-13. Precondición: chat con mensajes.
 Pasos: 1) Girar el dispositivo. 2) Volver a girar.
 Esperado: se conservan mensajes, texto y chips; no se duplica la
 bienvenida ni se pierde lo escrito.
-Resultado: pendiente.
+Resultado: OK.
 
 C.1 Matriz de trazabilidad RF -> CP
 
@@ -654,11 +654,13 @@ RF-15 -> CP-21
 RF-16 -> CP-03, CP-04
 RF-17 -> CP-05, CP-06, CP-07
 
-C.2 Resumen de ejecución (completar al probar)
+C.2 Resumen de ejecución
 
-Fecha:
-Dispositivo:
-Versión de Android:
-Casos OK:          de 23
-Casos fallidos:
-Observaciones:
+Fecha: 11/12/2026
+Dispositivo: POCO X7 Pro (2412DPC0AG)
+Versión de Android: 16 (compilación BP2A)
+Casos OK: 23 de 23
+Casos fallidos: ninguno
+Observaciones: pruebas ejecutadas sobre el APK debug entregado, con
+instalación limpia (datos borrados) y la cuenta de administrador
+admin@gmail.com. No se detectaron fallas.

@@ -25,7 +25,7 @@ Si ya habías iniciado sesión, la app entra directo al inicio.
 En “Crear cuenta” completa:
 - Nombre.
 - Correo electrónico.
-- Contraseña (mínimo 6 caracteres).
+- Contraseña (mínimo 8 caracteres).
 - Confirmar contraseña.
 
 Pulsa **Registrarme**. Si los datos son válidos, la cuenta se crea y la app entra al inicio.
@@ -34,8 +34,8 @@ Pulsa **Registrarme**. Si los datos son válidos, la cuenta se crea y la app ent
 La app crea una cuenta de administrador con las credenciales configuradas
 en el archivo `local.properties` del proyecto:
 
-- `ADMIN_CORREO=admin@bogota.gov.co`
-- `ADMIN_CONTRASENA=Admin2026*`
+- `ADMIN_CORREO=admin@gmail.com`
+- `ADMIN_CONTRASENA=12345678`
 
 Si ese archivo no define las credenciales, no se crea administrador.
 La cuenta es de prueba y debe cambiarse antes de una entrega real.
@@ -72,7 +72,7 @@ Categorías disponibles:
 Ejemplos:
 - “Quiero pagar el predial”
 - “Cómo recargo la TuLlave”
-- “Horario de un SuperCADE”
+- “Dónde pido un certificado de residencia”
 
 Si no encuentra respuesta, te sugerirá elegir una categoría o escribir con otras palabras.
 
@@ -152,7 +152,8 @@ En Inicio pulsa **Salir**. La app vuelve a la pantalla de inicio de sesión.
 - Si no tienes cuenta, usa **Crear cuenta**.
 
 ### No aparece “Administración”
-Solo aparece con la cuenta de administrador.
+Solo aparece con la cuenta de administrador. Si el APK se compiló sin las
+credenciales en `local.properties`, la app no creó esa cuenta.
 
 ### El asistente no entiende mi pregunta
 - Escribe palabras más cortas, por ejemplo “predial”, “TuLlave”, “vacuna”.

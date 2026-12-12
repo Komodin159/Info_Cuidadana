@@ -481,6 +481,16 @@ CONFIGURACIÓN
 | Acerca de la aplicación                  |
 +------------------------------------------+
 
+B.3 Capturas de la aplicación
+
+Capturas tomadas del APK debug en un POCO X7 Pro con Android 16:
+
+[1] Login            [2] Inicio
+[3] Conversación     [4] Historial
+[5] Administración   [6] Configuración
+
+Archivos en la carpeta capturas/ del proyecto.
+
 ==========================================================
 ANEXO C. CASOS DE PRUEBA
 ==========================================================
